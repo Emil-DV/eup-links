@@ -17,6 +17,7 @@
     padding:42px 16px;border-radius:18px;color:#fff}
   .ch{background:#c00}
   .rv{background:#1565c0}
+  .sh{display:block;width:100%;border:0;font:inherit;font-size:24px;font-weight:700;padding:26px 16px;border-radius:18px;background:#2e7d32;color:#fff;cursor:pointer}
   .qr{text-align:center;color:#ccc;font-size:18px}
   .qr img{width:min(70vw,320px);background:#fff;padding:12px;border-radius:12px;display:block;margin:0 auto 8px}
 </style>
@@ -24,6 +25,20 @@
 <body>
   <a class="ch" href="https://www.youtube.com/@EUPThatsMe">EUPThatsMe channel</a>
   <div class="qr"><img src="channel_qr.svg" alt="QR code for the EUPThatsMe channel">Scan to visit the channel</div>
+  <button class="sh" id="share" type="button">Share the channel link</button>
   <a class="rv" href="https://www.youtube.com/playlist?list=PLQ4Rrh2VFNoQ">Shorts – ready for review</a>
+<script>
+const CH = "https://www.youtube.com/@EUPThatsMe";
+const btn = document.getElementById("share");
+btn.addEventListener("click", async () => {
+  if (navigator.share) {
+    try { await navigator.share({title: "EUPThatsMe on YouTube", text: "Check out EUPThatsMe on YouTube", url: CH}); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(CH); btn.textContent = "Link copied ✓"; }
+  catch (e) { prompt("Copy this link:", CH); }
+  setTimeout(() => btn.textContent = "Share the channel link", 2500);
+});
+</script>
 </body>
 </html>
